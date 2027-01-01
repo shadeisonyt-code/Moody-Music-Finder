@@ -1,16 +1,16 @@
 const Q=[
-["how old are you?",["under 18","18-24","25-34","35 or older"]]
-["How are feeling right now?",["happy","sad","calm","stressed or angry","in love","full of energy"]],
-["What should the music do?",["Match my mood","cheer me up","calm me down","pump me"]],
-["what are you doing?",["relaxing","studying or working","exercising","Travlling","partying"]],
-["How much energy do you want?",["wery low","low","medium","high","very high"]],
-["Which style do you like most?",["pop","hip-hop","Rock","R&B","indie","Electronic","suprise me"]],
-["Which language?",["any","english","hindi or punjabi","spanish","korean","no words","suprise me"]],
-["which era?",["before 2000","2000-2015","2016 to now","Any era"]]
-["what time of day is it for you?",["morning","Afternoon","evening","late night"]],
-["pick the wether that feels like you",["sunshine","rain","clear night sky","Thunderstorm"]]];
+["How old are you?",["Under 18","18–24","25–34","35 or older"]],
+["How are you feeling right now?",["Happy","Sad","Calm","Stressed or angry","In love","Full of energy"]],
+["What should the music do?",["Match my mood","Cheer me up","Calm me down","Pump me up"]],
+["What are you doing?",["Relaxing","Studying or working","Exercising","Travelling","Partying"]],
+["How much energy do you want?",["Very low","Low","Medium","High","Very high"]],
+["Which style do you like most?",["Pop","Hip-hop","Rock","R&B","Indie","Electronic","Surprise me"]],
+["Which language?",["Any","English","Hindi or Punjabi","Spanish","Korean","No words, instrumental"]],
+["Which era?",["Before 2000","2000–2015","2016 to now","Any era"]],
+["What time of day is it for you?",["Morning","Afternoon","Evening","Late night"]],
+["Pick the weather that feels like you",["Sunshine","Rain","Clear night sky","Thunderstorm"]]];
 
-
+// Title|Artist|language|style|year|energy 1-5|moods: h happy, s sad, c calm, a angry, r romantic, e energetic
 const S=`Happy|Pharrell Williams|e|pop|2013|4|he
 Blinding Lights|The Weeknd|e|pop|2019|4|he
 Levitating|Dua Lipa|e|pop|2020|4|he
@@ -122,18 +122,18 @@ Children|Robert Miles|i|electronic|1995|4|ch`.split("\n").map(l=>{const[t,a,l2,g
 
 let ans=[],i=0;
 const ART={"faces": ["images/faces.webp", 88, 44, 409, 84], "cat": ["images/cat.webp", 1125, 20, 305, 330], "beaver": ["images/beaver.webp", 1034, 400, 386, 330], "q0": ["images/q0.webp", 1072, 18, 360, 312], "q1": ["images/q1.webp", 1075, 0, 366, 206], "q2": ["images/q2.webp", 1133, 0, 322, 285], "q3": ["images/q3.webp", 1130, 0, 325, 374], "q4": ["images/q4.webp", 1183, 0, 270, 276], "q5": ["images/q5.webp", 1190, 0, 212, 265], "q6": ["images/q6.webp", 1228, 0, 227, 252], "q7": ["images/q7.webp", 1070, 0, 385, 330], "q8": ["images/q8.webp", 1212, 0, 220, 258]};
-
-const p=[
+// page: [background, answer color, columns, rows, width, height, label x,y, title x,y,width,size,font, back x,y, answer text, back color]
+const P=[
 ["#1d437f","#8de0c0",[103,728],[421,600],594,152,82,190,106,317,692,66,0,0,0],
-["#8a4d88","#cecb69",[115,665],[280,421,574],462,116,111,82,68,182,992,58,0,148,770],
+["#8a4d88","#cecb69",[115,665],[280,427,574],462,116,111,82,68,182,992,58,0,148,770],
 ["#ae7a36","#4bc33a",[117,610],[352,540],445,133,117,150,117,255,860,56,0,157,745],
 ["#a9d8f6","#ff8fe0",[171,685],[332,465,598],448,115,205,115,170,250,665,56,0,263,765],
 ["#dfb0dd","#8a4d88",[168,716],[309,465,621],502,133,168,112,170,248,990,66,1,170,790,"#fff","#000"],
-["#fbd696","#1d437f",[57,565,1084],[284,446,607],468,136,72,98,57,205,900,64,1,84,783,"#FFf"],
-["#cecb69","#abdcc8",[155,728,],[249,428,607],531,160,168,53,155,167,542,62,1,31,762],
-["linear-gradient(90deg,#86d653,#c6e265)","#fbd696",[175,728],[341,530],504,152,175,153,165,265,338,58,0,163,746]];
-["#5ce1ed","#8c52ff",[120,689],[301,498],535,163,120,126,120,230,922,62,1,160,740,"#Fff"]
-["linear-gradinet(#ff3131,#ff914d)","#d1ebdf",[201,728],[365,523],497,125,145,145,125,258,1077,56,0,168,723];
+["#fbd696","#1d437f",[57,565,1054],[284,446,607],468,136,72,98,57,205,900,64,1,84,783,"#fff"],
+["#cecb69","#abdcc8",[155,728],[249,428,607],531,160,168,53,155,167,542,62,1,31,762],
+["linear-gradient(90deg,#86d653,#c6e265)","#fbd696",[175,728],[341,530],504,152,175,153,165,265,338,58,0,163,746],
+["#5ce1e6","#8c52ff",[120,689],[301,498],535,163,120,126,120,230,922,62,1,160,740,"#fff"],
+["linear-gradient(90deg,#ff3131,#ff914d)","#d1ebdf",[201,728],[365,523],497,125,145,145,125,258,1077,56,0,168,723]];
 const app=document.getElementById("app");
 const at=(x,y,w,h)=>`--x:${x};--y:${y}`+(w?`;--w:${w}`:"")+(h?`;--h:${h}`:"");
 const pic=(k,c="pic")=>{if(!ART[k])return"";const[src,x,y,w,h]=ART[k];return`<img class="p ${c}" style="${at(x,y,w,h)}" src="${src}" alt="">`};
