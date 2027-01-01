@@ -1,42 +1,42 @@
-@font-face{font-family:'league spartan';font-weight:700;src:url(font/font1.woff2)format('woff2')}
-@font-face{font-family:'league spartan' ; font-weight:800; src(fonts/font2.woff2) format('woff2')}
+@font-face{font-family:'League Spartan';font-weight:700;src:url(fonts/font1.woff2) format('woff2')}
+@font-face{font-family:'League Spartan';font-weight:800;src:url(fonts/font2.woff2) format('woff2')}
 @font-face{font-family:'Jost';font-weight:400;src:url(fonts/font3.woff2) format('woff2')}
-@font-face{font-family:'jost';font-family:500;drc:url(fonts/font4.woff2) format('woff2')}
-@font-face{font-family:'jost';font-family:600;src:url(fonts/font5.woff2) format('woff2')}
-@font-face{font-family:'jost';font-weight:700;src:url(fonts/font6.woff2) format('woff2')}
-@font-face{font-family:'Quicksand';font-weight;src:url(fonts/font7.woff2) format('woff2')}
+@font-face{font-family:'Jost';font-weight:500;src:url(fonts/font4.woff2) format('woff2')}
+@font-face{font-family:'Jost';font-weight:600;src:url(fonts/font5.woff2) format('woff2')}
+@font-face{font-family:'Jost';font-weight:700;src:url(fonts/font6.woff2) format('woff2')}
+@font-face{font-family:'Quicksand';font-weight:400;src:url(fonts/font7.woff2) format('woff2')}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:jost,system-ui,sans-serif;colour:#fff;backround:#be4130}
+body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:Jost,system-ui,sans-serif;color:#fff;background:#be4130}
 #app{--u:min(.06873vw,.12225vh);position:relative;width:calc(var(--u)*1455);height:calc(var(--u)*818)}
-.p{position:absolute;left:calc(var(--u)*var(--x));top:calc(var(--u)*var(--w,auto));height:calc(var(--u)*var(--h,auto))}
+.p{position:absolute;left:calc(var(--u)*var(--x));top:calc(var(--u)*var(--y));width:calc(var(--u)*var(--w,auto));height:calc(var(--u)*var(--h,auto))}
 .t{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;fill:#fff}
 .m{display:none}
 button,a{font:inherit;cursor:pointer}
-.o{border:0;border-radius:calc(var(--u)*14);font-size:calc(var(--u)*34);font-weight:500;colour:#152238;transform .12s}
+.o{border:0;border-radius:calc(var(--u)*14);font-size:calc(var(--u)*34);font-weight:500;color:#152238;transition:transform .12s}
 .o:hover,.pill:hover{transform:scale(1.03)}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}
-.lable{font-size:calc(var(--u)*29);line-height:1;transform:translateY(50%):white-space:nowrap}
-.back{background:none;border:0;colour:#fff;padding:0;font-size:calc(var(--u)*48);font-weight:600;transform:translateY(-50%)}
-.pill{border:0;border-radius:99px;background:#ff7f3a;colour:#Fff;font-family:'league spatanan',san-serif;font-weight:700;font-size:calc(var(--u)*30);text-transform:uppercase}
-.intro{font-family:quicksand,san-serif;font-size:calc(var(--u)*29);line-height:1.45;text-align:center;margin:0;white-space:nowrap}
-article{siaplay:flex;align-items:centerp;gap:calc(var(--u)*24);background:#1d437f;border-radius:calc(var(--u)*14);padding:calc(var(--u)*10)}
-.art{flex:none;width:calc(var(--u)*93);height:calc(var(--u)*93);border-radius:calc(var(--u)*8);display:grid;place-items:center;font-size:calc(var(--u)*36);overflox:hidden}
+.label{font-size:calc(var(--u)*29);line-height:1;transform:translateY(-50%);white-space:nowrap}
+.back{background:none;border:0;color:#fff;padding:0;font-size:calc(var(--u)*48);font-weight:600;transform:translateY(-50%)}
+.pill{border:0;border-radius:99px;background:#ff7f3a;color:#fff;font-family:'League Spartan',sans-serif;font-weight:700;font-size:calc(var(--u)*30);text-transform:uppercase}
+.intro{font-family:Quicksand,sans-serif;font-size:calc(var(--u)*29);line-height:1.45;text-align:center;margin:0;white-space:nowrap}
+article{display:flex;align-items:center;gap:calc(var(--u)*24);background:#1d437f;border-radius:calc(var(--u)*14);padding:calc(var(--u)*10)}
+.art{flex:none;width:calc(var(--u)*93);height:calc(var(--u)*93);border-radius:calc(var(--u)*8);display:grid;place-items:center;font-size:calc(var(--u)*36);overflow:hidden}
 .art img{width:100%;height:100%;object-fit:cover}
 .info{flex:1;min-width:0;line-height:1.2}
-.info b{display:block;font-size:calc(var(--u)*30)
+.info b{display:block;font-size:calc(var(--u)*30)}
 .info span{font-size:calc(var(--u)*23)}
-.info small{display:block;font-size:calc(var(--u)*17);opacity:.}
+.info small{display:block;font-size:calc(var(--u)*17);opacity:.8}
 .links{display:flex;gap:calc(var(--u)*12)}
-.links a{text-decoration:none;border-radius:99px;pdding:calc(var(--u)*8) calc(--u)*22);font-weight:600;background:#1ed760;colour:#10210f}
-.links a+a{background:#d91d12;colour:#fff}
-@media(max-aspect-ratio:1/1)}
+.links a{text-decoration:none;border-radius:99px;padding:calc(var(--u)*8) calc(var(--u)*20);font-size:calc(var(--u)*22);font-weight:600;background:#1ed760;color:#10210f}
+.links a+a{background:#d91d12;color:#fff}
+@media(max-aspect-ratio:1/1){
 body{display:block}
 #app{--u:.16vw;width:auto;height:auto;padding:20px;display:flex;flex-direction:column;gap:12px}
 .p{position:static;width:auto;height:auto}
-.t{display:none}.m{display:block;marin:0;font:700 34px/1.1 'league spartan',sans-serif;text-transform:uppercase}
-.pic{width:130px;align-self:flex-end}.faces{width240px;align-self:center}.beaver{display:none}
+.t{display:none}.m{display:block;margin:0;font:700 34px/1.1 'League Spartan',sans-serif;text-transform:uppercase}
+.pic{width:130px;align-self:flex-end}.faces{width:240px;align-self:center}.beaver{display:none}
 .o{min-height:64px;font-size:20px;padding:12px}
-.lable,.back{transform:none;font-size:20px;text-align:left}
+.label,.back{transform:none;font-size:20px;text-align:left}
 .intro{white-space:normal;font-size:18px}.intro br{display:none}.pill{padding:18px;font-size:20px}
-article{padding:10px;flex-wrap:wrap;gap:12px}.art{width:72px;height:72px}.info span{font-size:15px.info small{font-size:12px}
-.link{width:100%}.link a{font-size:15px;padding:8px 18px}}
+article{padding:10px;flex-wrap:wrap;gap:12px}.art{width:72px;height:72px}.info b{font-size:18px}.info span{font-size:15px}.info small{font-size:12px}
+.links{width:100%}.links a{font-size:15px;padding:8px 18px}}

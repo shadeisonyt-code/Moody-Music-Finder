@@ -128,3 +128,68 @@ const p=[
 ["#8a4d88","#cecb69",[115,665],[280,421,574],462,116,111,82,68,182,992,58,0,148,770],
 ["#ae7a36","#4bc33a",[117,610],[352,540],445,133,117,150,117,255,860,56,0,157,745],
 ["#a9d8f6","#ff8fe0",[171,685],[332,465,598],448,115,205,115,170,250,665,56,0,263,765],
+["#dfb0dd","#8a4d88",[168,716],[309,465,621],502,133,168,112,170,248,990,66,1,170,790,"#fff","#000"],
+["#fbd696","#1d437f",[57,565,1084],[284,446,607],468,136,72,98,57,205,900,64,1,84,783,"#FFf"],
+["#cecb69","#abdcc8",[155,728,],[249,428,607],531,160,168,53,155,167,542,62,1,31,762],
+["linear-gradient(90deg,#86d653,#c6e265)","#fbd696",[175,728],[341,530],504,152,175,153,165,265,338,58,0,163,746]];
+["#5ce1ed","#8c52ff",[120,689],[301,498],535,163,120,126,120,230,922,62,1,160,740,"#Fff"]
+["linear-gradinet(#ff3131,#ff914d)","#d1ebdf",[201,728],[365,523],497,125,145,145,125,258,1077,56,0,168,723];
+const app=document.getElementById("app");
+const at=(x,y,w,h)=>`--x:${x};--y:${y}`+(w?`;--w:${w}`:"")+(h?`;--h:${h}`:"");
+const pic=(k,c="pic")=>{if(!ART[k])return"";const[src,x,y,w,h]=ART[k];return`<img class="p ${c}" style="${at(x,y,w,h)}" src="${src}" alt="">`};
+const title=(t,x,y,w,size,bold)=>`<svg class="t" viewBox="0 0 1455 818" aria-hidden="true"><text x="${x}" y="${y+size*.35}" textLength="${w}" lengthAdjust="spacingAndGlyphs" font-family="${bold?"Jost":"League Spartan"}" font-weight="700" font-size="${size}">${bold?t:t.toUpperCase()}</text></svg><h1 class="m">${t}</h1>`;
+function show(bg,html){document.body.style.background=bg;app.innerHTML=html;scrollTo(0,0)}
+function home(){ans=[];i=0;show("#be4130",pic("faces","faces")+pic("cat")+pic("beaver","beaver")+title("Find your music!!",92,205,988,118,0)+`<p class="p intro" style="${at(70,290,892)}">Answer 10 quick questions about you and your mood. We’ll find <br>five songs and send you to Spotify or YouTube to listen</p><button class="p pill" style="${at(126,468,364,105)}" onclick="ask()">Start the question</button>`)}
+function ask(){const[q,o]=Q[i],[bg,col,xs,ys,w,h,lx,ly,tx,ty,tw,size,bold,bx,by,text,back]=P[i];
+const head=i==1?"How are you feeling right now":i==9?"Pick the weather that feels like you":q;
+show(bg,pic("q"+i)+`<div class="p label" style="${at(lx,ly)}">Question ${i+1}-10</div>`+title(head,tx,ty,tw,size,bold)+o.map((x,n)=>{const c=n<ys.length*2?n%2:2,r=n<ys.length*2?Math.floor(n/2):0;return`<button class="p o" style="${at(xs[c],ys[r],c==2?390:w,h)};background:${col}${text?";color:"+text:""}" onclick="pick(${n})">${x}</button>`}).join("")+(i?`<button class="p back" style="${at(bx,by)}${back?";color:"+back:""}" onclick="i--;ask()">Back</button>`:""))}
+function pick(n){ans[i]=n;i++;i<10?ask():results()}
+function results(){const list=choose();
+show("linear-gradient(90deg,#5170ff,#ff66c4)",title("Your five songs",175,97,560,58,0)+list.map((s,n)=>{const q=encodeURIComponent(s.t+" "+s.a);
+return`<article class="p" style="${at(323,150+n*125,847,113)}"><div class="art" id="art${n}" style="background:hsl(${n*67+230} 60% 55%)">♪</div><div class="info"><b>${s.t}</b><span>${s.a}</span></div><div class="links"><a target="_blank" rel="noopener" href="https://open.spotify.com/search/${q}">Spotify</a><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${q}">YouTube</a></div></article>`}).join("")+`<button class="p pill" style="${at(13,712,283,81)}" onclick="home()">Start again</button>`);
+list.forEach(cover)}
+function choose(){
+const[age,mood,goal,act,en,style,lang,era,time,sky]=ans;
+const want=["hscare"[mood],"h","c","e"][goal];
+let target=(2*(en+1)+[2,2,5,3,5][act]+[3,3,3,2][time])/4;
+if(goal==2)target=Math.min(target,2);
+if(goal==3)target=Math.max(target,4);
+const code=[null,"e","h","s","k","i"][lang];
+const styleName=["pop","hiphop","rock","rnb","indie","electronic"][style];
+const ranked=S.filter(s=>!code||s.l==code).map(s=>{
+let p=Math.random()*1.5-Math.abs(s.e-target)*1.5;
+if(s.m.includes(want))p+=4;
+if(s.m.includes("hsca"[sky]))p+=1;
+if(s.g==styleName)p+=4;
+if(era<3){if((s.y<2000?0:s.y<=2015?1:2)==era)p+=3}
+else if((age<2&&s.y>=2015)||(age==3&&s.y<2010))p+=1;
+return{...s,p}}).sort((a,b)=>b.p-a.p);
+const out=[],seen=new Set;
+for(const s of ranked)if(out.length<5&&!seen.has(s.a)){out.push(s);seen.add(s.a)}
+for(const s of ranked)if(out.length<5&&!out.includes(s))out.push(s);
+return out}
+// Gets cover pictures from Apple's iTunes Search, then Deezer if that fails
+function jsonp(url,done){
+const cb="cv"+Math.random().toString(36).slice(2),js=document.createElement("script");
+let finished=false;
+const end=d=>{if(finished)return;finished=true;clearTimeout(timer);window[cb]=()=>{};js.remove();done(d)};
+const timer=setTimeout(()=>end(null),7000);
+window[cb]=end;js.onerror=()=>end(null);
+js.src=url+"&callback="+cb;document.body.appendChild(js)}
+const clean=x=>(x||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+function match(s,track,artist,album){
+if(s.g=="classical")return clean(track).includes(clean(s.t.split(" ")[0]))&&clean(artist+track+album).includes(clean(s.a.split(" ").pop()));
+return clean(track).includes(clean(s.t.split(" (")[0]))&&clean(artist).includes(clean(s.a.split(" ")[0]))}
+function cover(s,n){
+const box=document.getElementById("art"+n),term=encodeURIComponent(s.t+" "+s.a);
+let reached=false;
+const sources=[
+[`https://itunes.apple.com/search?media=music&entity=song&limit=25&term=${term}`,d=>{const r=(d.results||[]).find(r=>match(s,r.trackName,r.artistName,r.collectionName));return r&&r.artworkUrl100.replace("100x100","300x300")}],
+[`https://api.deezer.com/search?output=jsonp&limit=25&q=${term}`,d=>{const r=(d.data||[]).find(r=>match(s,r.title,r.artist.name,r.album.title));return r&&r.album.cover_medium}]];
+(function next(k){
+if(k==sources.length){const note=document.createElement("small");note.textContent=reached?"No matching photo found":"Photo services are blocked or offline here";box.parentNode.querySelector(".info").appendChild(note);return}
+const[url,pick]=sources[k];
+jsonp(url,d=>{if(d)reached=true;const src=d&&pick(d);if(!src)return next(k+1);
+const img=new Image;img.alt="Cover of "+s.t;img.onload=()=>box.replaceChildren(img);img.onerror=()=>next(k+1);img.src=src})})(0)}
+
+home();
